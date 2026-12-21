@@ -10,7 +10,9 @@ Rebuilt in December 2026, replacing the old Jekyll blog template.
 |---|---|
 | `index.html` | The whole homepage - plain HTML and CSS in one file, no JavaScript, no framework, no build step |
 | `404.html` | The "page not found" page, matching the homepage design |
-| `img/dan.jpg` | Profile photo (400 x 400, cropped square around the face) - also used as the favicon and the link preview image |
+| `img/dan.jpg` | Profile photo (400 x 400, cropped square around the face) - also the link preview image and the iPhone home-screen icon |
+| `favicon.svg` | The "DB" browser tab icon |
+| `fonts/` | Inter and Space Grotesk font files, served from this site rather than Google so visitors' browsers don't contact Google. Both are free under the SIL Open Font License (licence files included) |
 | `CNAME` | Tells GitHub Pages to serve the site on `danbrimmicombe.co.uk` - **don't delete** |
 | `.nojekyll` | Switches off GitHub's Jekyll processing so files are served exactly as they are, including `.well-known` - **don't delete** |
 | `.well-known/appspecific/` | Tesla third-party public key - needs to stay at this exact path - **don't delete** |
@@ -27,7 +29,9 @@ The "Email me" button uses `hello@danbrimmicombe.co.uk`. That isn't a real mailb
 
 To manage it: Cloudflare dashboard > danbrimmicombe.co.uk > Email > Email Routing > Routing rules.
 
-The old IONOS mail (MX) records were removed when this was set up, so there's no IONOS mailbox on this domain any more.
+The old IONOS records were removed when this was set up, so nothing on this domain uses IONOS any more.
+
+Nothing sends email *from* @danbrimmicombe.co.uk, so the domain has a DMARC record (`_dmarc`, policy `reject`) plus Cloudflare's SPF record. Together they tell inboxes to reject anyone pretending to send from it. If I ever want to send email as this domain (e.g. reply from hello@), those records need updating first.
 
 ## Making changes
 
@@ -44,7 +48,7 @@ The old IONOS mail (MX) records were removed when this was set up, so there's no
 - **Email address** - search for `mailto:`
 - **Location or the "Thanks for stopping by." line** - search for the text itself
 - **Colours** - in the `<style>` block at the top. Main colours: background `#F6F6F3`, text `#121417`. There's a dark-mode version under `@media (prefers-color-scheme:dark)`
-- **Fonts** - Space Grotesk (name) and Inter (everything else), loaded from Google Fonts in the `<head>`
+- **Fonts** - Space Grotesk (name) and Inter (everything else), loaded from the `fonts/` folder by the `@font-face` lines at the top of the `<style>` block
 
 **Changing the photo:** upload a new square photo to the `img` folder named `dan.jpg` (replacing the old one). Around 400 x 400 is plenty.
 

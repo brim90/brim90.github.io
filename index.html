@@ -11,12 +11,14 @@
 <meta property="og:url" content="https://danbrimmicombe.co.uk/">
 <meta property="og:type" content="profile">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/img/dan.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/dan.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/space-grotesk-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
   *{box-sizing:border-box}
   html,body{margin:0;background:#F6F6F3}
   body{font-family:Inter,system-ui,-apple-system,sans-serif;color:#121417;min-height:100vh;padding:48px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -32,11 +34,10 @@
   .btn-secondary{background:transparent;color:#121417;border:1.5px solid #121417}
   .btn-secondary:hover{background:#121417;color:#fff}
   .btn:focus-visible{outline:3px solid #1F4FD1;outline-offset:3px}
-  footer{margin-top:96px;font-size:13px;color:#6B7178}
   @media (prefers-color-scheme:dark){
     html,body{background:#121417}
     body{color:#F2F2EF}
-    .place{color:#C9CCD1}.thanks{color:#A9AEB4}footer{color:#8A9096}
+    .place{color:#C9CCD1}.thanks{color:#A9AEB4}
     .btn-primary{background:#F2F2EF;color:#121417;border-color:#F2F2EF}
     .btn-primary:hover{background:#C9CCD1;border-color:#C9CCD1}
     .btn-secondary{color:#F2F2EF;border-color:#F2F2EF}
@@ -60,6 +61,5 @@
       Email me</a>
   </div>
 </main>
-<footer>© 2026 Dan Brimmicombe</footer>
 </body>
 </html>
